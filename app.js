@@ -322,6 +322,11 @@
   $('hh-lb-close').addEventListener('click', closePlay);
   lb.addEventListener('click', function (e) { if (e.target === lb) closePlay(); });
 
+  var REEL = { title: 'Showreel 2026', poster: '/assets/reel-2026-poster.webp', full: '/assets/reel-2026.mp4' };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-reel]'), function (btn) {
+    btn.addEventListener('click', function () { openPlay(REEL, btn); });
+  });
+
   /* ---------- booking modal ---------- */
   var modal = $('hh-modal'), scrim = $('hh-scrim');
   var formStep = $('hh-step-form'), sentStep = $('hh-step-sent');

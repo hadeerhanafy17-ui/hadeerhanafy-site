@@ -570,3 +570,15 @@ textarea.input { min-height: 110px; resize: vertical; }
 @media (max-width: 600px) { .xp-item { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
 [dir="rtl"] .xp-when, [dir="rtl"] .xp-item .xp-tag, [dir="rtl"] .xp-head, [dir="rtl"] .xp-item h4 { letter-spacing: 0; }
 [dir="rtl"] .xp-item h4 { line-height: 1.4; }
+
+/* open to work: hero line and the hire section */
+.hero-open { display: flex; align-items: baseline; gap: 10px; margin: 0 0 22px; max-width: 46ch; font-size: 13.5px; line-height: 1.6; letter-spacing: .04em; color: var(--accent); }
+.open-dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #6fcf8a; box-shadow: 0 0 0 4px rgba(111, 207, 138, .16); transform: translateY(-1px); }
+.hire .lead { margin-top: 22px; }
+.hire-roles { margin: 26px 0 22px; }
+.hire .body { max-width: 62ch; }
+.hire .contact-row { margin-bottom: 0; }
+[dir="rtl"] .hero-open { letter-spacing: 0; }
+.btn-reel { gap: 10px; }
+.btn-reel svg { flex: none; color: var(--accent); transition: color .3s; }
+.btn-reel:hover svg { color: inherit; }
