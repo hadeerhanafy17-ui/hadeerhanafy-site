@@ -555,3 +555,18 @@ textarea.input { min-height: 110px; resize: vertical; }
 }
 .card-case { display: inline-block; margin-top: 12px; padding-bottom: 2px; border-bottom: 1px solid rgba(239, 198, 111, .45); color: var(--accent); font-size: 14px; text-decoration: none; }
 .card-case:hover { border-bottom-color: var(--accent); }
+
+/* experience, inside About */
+.xp { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+.xp-head { margin: 0 0 20px; font-family: var(--serif); font-weight: 650; font-size: 22px; letter-spacing: -.02em; color: var(--gold); }
+.xp-list { list-style: none; margin: 0; padding: 0; }
+.xp-item { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+.xp-item:first-child { padding-top: 0; border-top: 0; }
+.xp-when { padding-top: 3px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.xp-item h4 { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 19px; letter-spacing: -.01em; color: var(--ink); }
+.xp-item h4 span { display: block; margin-top: 4px; font-family: var(--body); font-weight: 400; font-size: 14.5px; letter-spacing: 0; color: var(--accent); }
+.xp-item p { margin: 0; max-width: 60ch; font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+.xp-item .xp-tag { margin-top: 10px; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+@media (max-width: 600px) { .xp-item { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+[dir="rtl"] .xp-when, [dir="rtl"] .xp-item .xp-tag, [dir="rtl"] .xp-head, [dir="rtl"] .xp-item h4 { letter-spacing: 0; }
+[dir="rtl"] .xp-item h4 { line-height: 1.4; }
