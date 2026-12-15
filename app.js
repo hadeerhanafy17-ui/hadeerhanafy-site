@@ -5,8 +5,8 @@
   var X = window.HH_AR || null;
   var RTL = document.documentElement.dir === 'rtl';
   var UI = {
-    cats: { cgi: 'AI CGI', brand: 'Brand Commercials', trend: 'Trend-Led', expert: 'Expert Branding' },
-    all: 'All work', watch: 'Watch the film', play: 'Play {t}', before: 'Before', after: 'After',
+    cats: { fashion: 'Fashion & Apparel', cgi: 'AI CGI', brand: 'Brand Commercials', trend: 'Trend-Led', expert: 'Expert Branding' },
+    all: 'All work', watch: 'Watch the film', caseLink: 'View the case study', play: 'Play {t}', before: 'Before', after: 'After',
     copy: 'Copy request', copied: 'Copied', copyFail: 'Copy failed',
     needs: 'Add your name and your email so I can reply.',
     sum: { head: 'Project request for Hadeer Hanafy', name: 'Name', email: 'Email', phone: 'WhatsApp / Telegram', brand: 'Brand or product', service: 'Service', budget: 'Budget', idea: 'Idea' },
@@ -19,6 +19,15 @@
 
   // client / country: only what the site or the brief already states. Left out when unknown, never guessed.
   var PROJECTS = [
+    { title: 'Little Fawn', cat: 'fashion', tag: 'New', client: 'Kids-wear label', country: 'Egypt', 'case': '/projects/yoyo',
+      summary: 'A fawn-print winter coat in two shades, walked across a New York crossing. Part of a full campaign for YOYO Kids Wear, built from photos of the clothes on hangers.',
+      poster: '/assets/yoyo/yoyo-film-little-fawn-poster.webp', full: '/assets/yoyo/yoyo-film-little-fawn.mp4' },
+    { title: 'A Paris boulevard at dusk', cat: 'fashion', tag: 'New', client: 'Kids-wear label', country: 'Egypt', 'case': '/projects/yoyo',
+      summary: 'Fur jacket, scarf tie and pleated skirt on a wet boulevard at dusk. The same girl as in the catalog poster, from the first shot to the brand card.',
+      poster: '/assets/yoyo/yoyo-film-5050-poster.webp', full: '/assets/yoyo/yoyo-film-5050.mp4' },
+    { title: 'Outfit-change trend', cat: 'fashion', tag: 'Trend', client: 'Kids-wear label', country: 'Egypt', 'case': '/projects/yoyo',
+      summary: 'A known outfit-change trend rebuilt around the label: one girl, three of its winter looks, closed on the YOYO card.',
+      poster: '/assets/yoyo/yoyo-film-trend-poster.webp', full: '/assets/yoyo/yoyo-film-trend.mp4' },
     { title: 'From the desk to the sky', cat: 'cgi', tag: 'Hook', client: 'Travel content creator',
       summary: 'The opening hook of a travel creator’s video: a toy plane lifts off a laptop keyboard, becomes a real jet over a seaside town, and lands the creator in a window seat.',
       poster: '/assets/w11-poster.webp', full: '/assets/w11.mp4' },
@@ -73,7 +82,7 @@
 
   // render pass: one sweep every RP_PERIOD seconds, lasting RP_DUR seconds
   var RP_PERIOD = 7.0, RP_DUR = 1.45;
-  var FILTERS = [['all', UI.all], ['cgi', CATS.cgi], ['brand', CATS.brand], ['trend', CATS.trend], ['expert', CATS.expert]];
+  var FILTERS = [['all', UI.all], ['fashion', CATS.fashion], ['cgi', CATS.cgi], ['brand', CATS.brand], ['trend', CATS.trend], ['expert', CATS.expert]];
 
   var $ = function (id) { return document.getElementById(id); };
   var root = $('hh-root');
@@ -207,6 +216,13 @@
       st.className = 'card-stat';
       st.textContent = txt(p, 'stat');
       body.appendChild(st);
+    }
+    if (p['case']) {                                                 // films that belong to a case study link to it
+      var cl = document.createElement('a');
+      cl.className = 'card-case';
+      cl.href = (X ? '/ar' : '') + p['case'];
+      cl.textContent = UI.caseLink;
+      body.appendChild(cl);
     }
 
     art.appendChild(media);
