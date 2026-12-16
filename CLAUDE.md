@@ -20,12 +20,11 @@ Vercel from `main` (no build step; the repo root is served as-is).
   film and image lightbox) plus `fx.js`; they do not load `app.js`. Assets live in `assets/<name>/`.
   The home page links to a case study from the `#featured` block and from film cards that carry `'case'` in `PROJECTS`.
 - `tools/serve.py` — local server with the production headers and clean URLs: `python3 -I tools/serve.py . 8123`
-- `fx.js` — the motion layer, hand-written WebGL with no libraries: polished gold spheres in
-  real perspective (they dodge the cursor, shift with parallax and speed up as you scroll),
+- `fx.js` — the quiet motion layer (the gold spheres were removed on purpose: the site should feel calm, like a gallery):
   the 3D parallax of the hero headline and of the character (in About), and the card tilt. The hero plays the
-  showreel muted behind the headline (`showreel-2026-wide-720.mp4`, phones `showreel-2026-tall-540.mp4`) with a
+  showreel muted behind the headline (`showreel-2026-loop-720.mp4`, phones `showreel-2026-loop-540.mp4`, both without the end card) with a
   "Sound on" button; the `#films` strip is pinned and slides sideways with the scroll (both in `app.js`). Respects
-  `prefers-reduced-motion` (draws once, then stays still)
+  `prefers-reduced-motion` (nothing moves)
 - `assets/` — character sprite sheet, portraits, film stills (`w*-poster.webp`, 640x800,
   cut from each film at full resolution), films (`w*.mp4`, web-encoded, faststart), social card
 - `assets/fonts/` — Archivo, Inter and Cairo as `woff2`, served from this site (`@font-face` at the top of `styles.css`)

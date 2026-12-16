@@ -340,7 +340,7 @@
   /* the hero: the reel plays muted behind the headline (browsers only allow sound after a tap), "Sound on" turns it up */
   var heroV = $('hh-hero-video'), soundBtn = $('hh-sound'), soundLab = $('hh-sound-label'), heroEl = $('home');
   var heroWant = !REDUCE && !SAVE_DATA, heroSeen = true, heroKind = '', heroHeard = false;
-  function heroSrc() { return tall() ? '/assets/showreel-2026-tall-540.mp4' : '/assets/showreel-2026-wide-720.mp4'; }
+  function heroSrc() { return tall() ? '/assets/showreel-2026-loop-540.mp4' : '/assets/showreel-2026-loop-720.mp4'; }
   function heroLoad() {
     var k = heroSrc();
     if (heroKind === k) return;
@@ -554,12 +554,9 @@
 
   /* ---------- motion ---------- */
   function startMotion() {
-    var hero = $('home'), float = $('hh-float'), tilt = $('hh-char2');
-    var sprite = $('hh-sprite'), bar = $('hh-progress'), bigChar = $('hero-char'), floatK = 1;
+    var sprite = $('hh-sprite'), bar = $('hh-progress');
     var rp = $('hh-rp'), wire = $('hh-wire'), line = $('hh-line');
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var ids = NAV_IDS, sides = [0.5, 1, 0, 1, 0];
-    if (RTL) sides = sides.map(function (s) { return 1 - s; });   // the following character keeps to the margin opposite the text
     var smooth = function (a, b, v) { var x = Math.max(0, Math.min(1, (v - a) / (b - a))); return x * x * (3 - 2 * x); };
 
     var anim = [], counterState = [], pars = [];
@@ -710,7 +707,7 @@
 
     var look = 0, pointerSeen = false, lastPointer = -1e9;
     var raf = 0, last = performance.now();
-    var prev = null, vel = 0, nx = 0, ny = 0, tx = 0, ty = 0, bob = 0;
+    var tx = 0;
 
     function frame(now) {
       raf = 0;
@@ -718,9 +715,6 @@
       var sec = now / 1000;
       var vh = Math.min(window.innerHeight || 800, 1100);
       var scrollY = -root.getBoundingClientRect().top;
-      if (prev === null) prev = scrollY;
-      var raw = (scrollY - prev) / Math.max(dt, 0.001); prev = scrollY;
-      vel += (Math.max(-3000, Math.min(3000, raw)) - vel) * 0.16;
 
       var band = Math.min(vh, 820), i, r, visible;
 
@@ -749,40 +743,7 @@
       }
 
       updateBA();
-      var inStrip = updateStrip(vh);
-
-      var heroH = Math.max(1, hero.getBoundingClientRect().height);
-      var p = Math.max(0, Math.min(1, scrollY / heroH));
-      var show = smooth(0.45, 0.9, p);
-
-      var idx = 0;
-      for (i = 0; i < ids.length; i++) {
-        var n = $(ids[i]);
-        if (!n) continue;
-        r = n.getBoundingClientRect();
-        if (r.top <= vh * 0.5) idx = i + Math.min(1, (vh * 0.5 - r.top) / Math.max(1, r.height));
-      }
-      var base = Math.floor(idx);
-      var cv = Math.min(ids.length - 1, base + smooth(0.76, 1, idx - base));
-      var i0 = Math.floor(cv), i1 = Math.min(ids.length - 1, i0 + 1), k = cv - i0;
-
-      var W = window.innerWidth || 1200;
-      var margin = (W - Math.min(W, 1180)) / 2 + (W > 900 ? 40 : 22);
-      var wide = margin >= 140;
-      var h = wide ? Math.max(140, Math.min(190, margin * 1.1)) : (W < 600 ? 104 : 128);
-      var w = h * (430 / 1011);
-      var leftX = wide ? margin / 2 : Math.max(36, w * 0.5 + 10);
-      var rightX = W - leftX;
-      var sideV = sides[i0] + (sides[i1] - sides[i0]) * k;
-      var x = leftX + (rightX - leftX) * sideV;
-      bob += dt;
-      var y = vh * 0.54 + Math.sin(scrollY * 0.0012) * vh * 0.12 + Math.sin(bob * 0.9) * 5;
-
-      nx += (tx - nx) * 0.07; ny += (ty - ny) * 0.07;
-      var sway = reduce ? 0 : Math.sin(sec * 0.3) * 0.3;
-      var px = Math.max(-1, Math.min(1, nx + sway));
-      var py = Math.max(-1, Math.min(1, ny));
-      var tiltV = Math.max(-7, Math.min(7, vel * 0.006));
+      updateStrip(vh);
 
       if (sprite) {
         // idle: a slow, small sweep so she never looks frozen.
@@ -818,20 +779,6 @@
         }
       }
 
-      float.style.height = h.toFixed(0) + 'px';
-      float.style.width = w.toFixed(0) + 'px';
-      var docEnd = Math.max(1, root.getBoundingClientRect().height - scrollY - vh);
-      var endFade = Math.max(0, Math.min(1, docEnd / 260));
-      // the small character steps aside while the big one (About) or the film strip has the screen
-      var hideK = inStrip;
-      if (bigChar) {
-        r = bigChar.getBoundingClientRect();
-        hideK = Math.max(hideK, Math.max(0, Math.min(1, Math.min(vh - r.top, r.bottom) / (vh * 0.3))));
-      }
-      floatK += ((1 - hideK) - floatK) * Math.min(1, dt * 7);
-      float.style.opacity = (show * endFade * floatK * (wide ? 1 : 0.55)).toFixed(3);
-      float.style.transform = 'translate3d(' + (x - w / 2).toFixed(1) + 'px, ' + (y - h / 2).toFixed(1) + 'px, 0)';
-      if (tilt) tilt.style.transform = 'perspective(700px) rotateY(' + (px * 9).toFixed(2) + 'deg) rotateX(' + (-py * 4 + tiltV).toFixed(2) + 'deg) translateY(' + (-tiltV * 0.8).toFixed(1) + 'px)';
 
       trackScroll();
       if (!document.hidden && !reduce) kick();
@@ -841,11 +788,10 @@
     window.hhKick = kick;
 
     window.addEventListener('pointermove', function (ev) {
-      var W = window.innerWidth || 1, Hh = window.innerHeight || 1;
+      var W = window.innerWidth || 1;
       pointerSeen = true;
       lastPointer = performance.now();
       tx = Math.max(-1, Math.min(1, (ev.clientX / W - 0.5) * 2));
-      ty = Math.max(-1, Math.min(1, (ev.clientY / Hh - 0.5) * 2));
       kick();
     }, { passive: true });
     window.addEventListener('scroll', kick, { passive: true });
