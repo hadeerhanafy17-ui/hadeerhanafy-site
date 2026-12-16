@@ -10,7 +10,8 @@
     copy: 'Copy request', copied: 'Copied', copyFail: 'Copy failed',
     needs: 'Add your name and your email so I can reply.',
     sum: { head: 'Project request for Hadeer Hanafy', name: 'Name', email: 'Email', phone: 'WhatsApp / Telegram', brand: 'Brand or product', service: 'Service', budget: 'Budget', idea: 'Idea' },
-    services: ['AI CGI', 'Brand Commercial', 'Trend-Led Content', 'Expert Branding', '3D Website', 'Creative Direction']
+    services: ['AI CGI', 'Brand Commercial', 'Trend-Led Content', 'Expert Branding', '3D Website', 'Creative Direction'],
+    soundOn: 'Sound on', soundOff: 'Sound off', reel: 'Showreel 2026'
   };
   if (X) for (var uk in X.ui) UI[uk] = X.ui[uk];
   var CATS = UI.cats;
@@ -294,6 +295,7 @@
   var lbReturn = null;
 
   function openPlay(p, src) {
+    pauseBackground();
     lbReturn = src || document.activeElement;
     lb.setAttribute('aria-label', txt(p, 'title'));
     lbCap.textContent = txt(p, 'title');
@@ -317,15 +319,112 @@
     lb.hidden = true;
     document.body.style.overflow = '';
     if (lbReturn && lbReturn.focus) { try { lbReturn.focus(); } catch (e) {} }
+    heroSync();
+    if (window.hhKick) window.hhKick();
   }
 
   $('hh-lb-close').addEventListener('click', closePlay);
   lb.addEventListener('click', function (e) { if (e.target === lb) closePlay(); });
 
-  var REEL = { title: 'Showreel 2026', poster: '/assets/showreel-2026c-poster.webp', full: '/assets/showreel-2026c.mp4' };
+  /* ---------- showreel: wide on a computer, vertical on a phone ---------- */
+  var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var SAVE_DATA = !!(navigator.connection && navigator.connection.saveData);
+  var TALL_Q = window.matchMedia ? window.matchMedia('(max-width: 900px), (orientation: portrait)') : null;
+  function tall() { return !!(TALL_Q && TALL_Q.matches); }
+  var REEL_WIDE = { title: UI.reel, poster: '/assets/showreel-2026-wide-poster.webp', full: '/assets/showreel-2026-wide.mp4', wide: true };
+  var REEL_TALL = { title: UI.reel, poster: '/assets/showreel-2026c-poster.webp', full: '/assets/showreel-2026c.mp4' };
   Array.prototype.forEach.call(document.querySelectorAll('[data-reel]'), function (btn) {
-    btn.addEventListener('click', function () { openPlay(REEL, btn); });
+    btn.addEventListener('click', function () { openPlay(tall() ? REEL_TALL : REEL_WIDE, btn); });
   });
+
+  /* the hero: the reel plays muted behind the headline (browsers only allow sound after a tap), "Sound on" turns it up */
+  var heroV = $('hh-hero-video'), soundBtn = $('hh-sound'), soundLab = $('hh-sound-label'), heroEl = $('home');
+  var heroWant = !REDUCE && !SAVE_DATA, heroSeen = true, heroKind = '', heroHeard = false;
+  function heroSrc() { return tall() ? '/assets/showreel-2026-tall-540.mp4' : '/assets/showreel-2026-wide-720.mp4'; }
+  function heroLoad() {
+    var k = heroSrc();
+    if (heroKind === k) return;
+    heroKind = k;
+    heroV.classList.remove('on');
+    heroV.src = k;
+  }
+  function heroSync() {
+    if (!heroV) return;
+    if (heroWant && heroSeen && lb.hidden && !document.hidden) {
+      heroLoad();
+      var pr = heroV.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    } else if (!heroV.paused) {
+      heroV.pause();
+    }
+  }
+  function setSound(on) {
+    heroV.muted = !on;
+    soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    soundLab.textContent = on ? UI.soundOff : UI.soundOn;
+  }
+  if (heroV && soundBtn) {
+    heroV.addEventListener('playing', function () { heroV.classList.add('on'); });
+    soundBtn.addEventListener('click', function () {
+      if (heroV.muted) {
+        heroLoad();
+        if (!heroHeard) { heroHeard = true; try { heroV.currentTime = 0; } catch (e) {} }   // the first time, from the top so the music lands right
+        setSound(true);
+        heroWant = true;
+      } else {
+        setSound(false);
+        if (REDUCE || SAVE_DATA) heroWant = false;
+      }
+      heroSync();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { heroSeen = entries[0].isIntersecting; heroSync(); }, { threshold: 0.12 }).observe(heroEl);
+    }
+    if (TALL_Q) {
+      var onShape = function () { if (heroV.muted && heroKind && heroKind !== heroSrc()) { heroKind = ''; heroSync(); } };
+      if (TALL_Q.addEventListener) TALL_Q.addEventListener('change', onShape); else if (TALL_Q.addListener) TALL_Q.addListener(onShape);
+    }
+    document.addEventListener('visibilitychange', heroSync);
+    heroSync();
+  }
+
+  function pauseBackground() {
+    Array.prototype.forEach.call(document.querySelectorAll('.hero-video, .strip-media video'), function (v) { if (!v.paused) v.pause(); });
+  }
+
+  /* ---------- selected films: built from PROJECTS, played one at a time as the row passes ---------- */
+  var STRIP = ['/assets/w11.mp4', '/assets/yoyo/yoyo-f-fawn.mp4', '/assets/w16.mp4', '/assets/w17.mp4', '/assets/w10.mp4',
+    '/assets/yoyo/yoyo-f-5005-chocolate.mp4', '/assets/w1.mp4', '/assets/w20.mp4', '/assets/w14.mp4',
+    '/assets/yoyo/yoyo-film-trend.mp4', '/assets/w3.mp4', '/assets/w21.mp4'];
+  var stripEl = $('hh-strip'), stripItems = [];
+  if (stripEl) {
+    STRIP.forEach(function (full, i) {
+      var p = findFilm(full);
+      if (!p) return;
+      var li = document.createElement('li'); li.className = 'strip-item';
+      var b = document.createElement('button'); b.className = 'strip-card'; b.type = 'button';
+      b.setAttribute('aria-label', UI.play.replace('{t}', txt(p, 'title')));
+      var media = document.createElement('span'); media.className = 'strip-media';
+      var img = document.createElement('img');
+      img.src = p.poster; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = 640; img.height = 800;
+      var v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.addEventListener('playing', function () { v.classList.add('on'); });
+      var play = document.createElement('span'); play.className = 'strip-play'; play.setAttribute('aria-hidden', 'true');
+      media.appendChild(img); media.appendChild(v); media.appendChild(play);
+      var meta = document.createElement('span'); meta.className = 'strip-meta';
+      var num = document.createElement('span'); num.className = 'strip-num'; num.textContent = pad(i + 1);
+      var tt = document.createElement('span'); tt.className = 'strip-title'; tt.textContent = txt(p, 'title');
+      var cat = document.createElement('span'); cat.className = 'strip-cat'; cat.textContent = CATS[p.cat] || '';
+      meta.appendChild(num); meta.appendChild(tt); meta.appendChild(cat);
+      b.appendChild(media); b.appendChild(meta); li.appendChild(b); stripEl.appendChild(li);
+      b.addEventListener('click', function () { openPlay(p, b); });
+      stripItems.push({ li: li, v: v, p: p });
+    });
+    var tot = $('hh-strip-total');
+    if (tot) tot.textContent = '/ ' + pad(stripItems.length);
+  }
 
   /* ---------- booking modal ---------- */
   var modal = $('hh-modal'), scrim = $('hh-scrim');
@@ -456,7 +555,7 @@
   /* ---------- motion ---------- */
   function startMotion() {
     var hero = $('home'), float = $('hh-float'), tilt = $('hh-char2');
-    var sprite = $('hh-sprite'), bar = $('hh-progress');
+    var sprite = $('hh-sprite'), bar = $('hh-progress'), bigChar = $('hero-char'), floatK = 1;
     var rp = $('hh-rp'), wire = $('hh-wire'), line = $('hh-line');
     var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var ids = NAV_IDS, sides = [0.5, 1, 0, 1, 0];
@@ -548,6 +647,60 @@
       });
     }
 
+    /* ---- selected films: the stage is pinned and scrolling slides the row sideways, one film at a time ----
+       The track is as tall as the stage plus the distance the row has to travel, so the row moves 1:1 with the scroll.
+       The film in the middle of its turn plays muted; tapping any card opens it with sound. Reduced motion: a plain row you can swipe. */
+    var stripSec = $('films'), stripTrack = $('hh-strip-track'), stripStage = stripSec ? stripSec.querySelector('.strip-stage') : null;
+    var stripN = $('hh-strip-n'), stripDist = 0, stripActive = -2, stripLastX = '';
+    var stripOn = !!(stripSec && stripTrack && stripStage && stripItems.length && !reduce);
+    if (stripOn) stripSec.classList.add('pinned');
+    function measureStrip() {
+      if (!stripOn) return;
+      // the rail is padded so the first card starts in the middle of the screen: card i is centred when p = i / (n - 1)
+      var a = stripItems[0].li, b = stripItems[stripItems.length - 1].li;
+      stripDist = Math.abs(b.offsetLeft - a.offsetLeft);
+      stripTrack.style.height = Math.round(stripStage.offsetHeight + stripDist) + 'px';
+    }
+    function stripPlay(want) {
+      var now = performance.now();
+      for (var i = 0; i < stripItems.length; i++) {
+        var it = stripItems[i], v = it.v;
+        if (i === want) {
+          if (!v.getAttribute('src')) v.src = it.p.full;
+          if (v.paused && !(it.t > now - 1500)) {
+            it.t = now;
+            var pr = v.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          }
+        } else if (!v.paused) {
+          v.pause();
+        }
+      }
+    }
+    function updateStrip(vh) {
+      if (!stripOn) return 0;
+      var r = stripTrack.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - stripStage.offsetHeight)));
+      // each film holds the centre for a while, then the row glides on to the next one
+      var last = Math.max(1, stripItems.length - 1), ip = p * last, base = Math.min(last - 1, Math.floor(ip));
+      var e = base + smooth(0.25, 0.75, ip - base);
+      var x = ((RTL ? 1 : -1) * (e / last) * stripDist).toFixed(1);
+      if (x !== stripLastX) { stripLastX = x; stripEl.style.transform = 'translate3d(' + x + 'px, 0, 0)'; }
+      var a = Math.round(e);
+      if (a !== stripActive) {
+        stripActive = a;
+        for (var i = 0; i < stripItems.length; i++) stripItems[i].li.classList.toggle('on', i === a);
+        if (stripN) stripN.textContent = pad(a + 1);
+      }
+      var near = r.top < vh * 0.6 && r.bottom > vh * 0.4;
+      stripPlay(near && lb.hidden && !document.hidden ? a : -1);
+      return (r.top < vh * 0.7 && r.bottom > vh * 0.3) ? 1 : 0;
+    }
+    window.addEventListener('resize', function () { setTimeout(measureStrip, 120); });
+    window.addEventListener('load', measureStrip);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureStrip);
+    measureStrip();
+
     Array.prototype.forEach.call(root.querySelectorAll('.ba-watch'), function (btn) {
       btn.addEventListener('click', function () {
         var p = findFilm(btn.getAttribute('data-film'));
@@ -596,6 +749,7 @@
       }
 
       updateBA();
+      var inStrip = updateStrip(vh);
 
       var heroH = Math.max(1, hero.getBoundingClientRect().height);
       var p = Math.max(0, Math.min(1, scrollY / heroH));
@@ -668,7 +822,14 @@
       float.style.width = w.toFixed(0) + 'px';
       var docEnd = Math.max(1, root.getBoundingClientRect().height - scrollY - vh);
       var endFade = Math.max(0, Math.min(1, docEnd / 260));
-      float.style.opacity = (show * endFade * (wide ? 1 : 0.55)).toFixed(3);
+      // the small character steps aside while the big one (About) or the film strip has the screen
+      var hideK = inStrip;
+      if (bigChar) {
+        r = bigChar.getBoundingClientRect();
+        hideK = Math.max(hideK, Math.max(0, Math.min(1, Math.min(vh - r.top, r.bottom) / (vh * 0.3))));
+      }
+      floatK += ((1 - hideK) - floatK) * Math.min(1, dt * 7);
+      float.style.opacity = (show * endFade * floatK * (wide ? 1 : 0.55)).toFixed(3);
       float.style.transform = 'translate3d(' + (x - w / 2).toFixed(1) + 'px, ' + (y - h / 2).toFixed(1) + 'px, 0)';
       if (tilt) tilt.style.transform = 'perspective(700px) rotateY(' + (px * 9).toFixed(2) + 'deg) rotateX(' + (-py * 4 + tiltV).toFixed(2) + 'deg) translateY(' + (-tiltV * 0.8).toFixed(1) + 'px)';
 
@@ -677,6 +838,7 @@
     }
 
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+    window.hhKick = kick;
 
     window.addEventListener('pointermove', function (ev) {
       var W = window.innerWidth || 1, Hh = window.innerHeight || 1;

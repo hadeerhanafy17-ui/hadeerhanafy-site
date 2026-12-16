@@ -188,12 +188,18 @@
   });
 
   /* ---------- hero: the screen and the character parallax in 3D ---------- */
-  var stage = $('home');   // --px / --py live on the hero, so the character and the headline both read them
+  // --px / --py live on the hero (the headline reads them) and on the 3D character's frame in About
+  var stages = [$('home'), $('hero-char')].filter(Boolean);
   function updateStage() {
-    if (!stage || reduce || window.scrollY > (window.innerHeight || 800) * 1.1) return;
-    stage.style.setProperty('--px', ptr.x.toFixed(3));
-    var sy = TOUCH ? clamp(window.scrollY / Math.max(1, stage.offsetHeight), 0, 1.2) * 0.9 : 0;   // on phones, scrolling tips the hero
-    stage.style.setProperty('--py', (ptr.y + sy).toFixed(3));
+    if (reduce) return;
+    var vh = window.innerHeight || 800;
+    for (var i = 0; i < stages.length; i++) {
+      var r = stages[i].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue;
+      stages[i].style.setProperty('--px', ptr.x.toFixed(3));
+      var sy = TOUCH ? clamp((vh * 0.5 - (r.top + r.height * 0.5)) / vh, -1, 1) * 0.9 : 0;   // on phones, scrolling tips the stage
+      stages[i].style.setProperty('--py', (ptr.y + sy).toFixed(3));
+    }
   }
 
   /* ---------- loop ---------- */
