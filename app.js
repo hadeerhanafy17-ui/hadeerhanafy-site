@@ -322,7 +322,7 @@
   $('hh-lb-close').addEventListener('click', closePlay);
   lb.addEventListener('click', function (e) { if (e.target === lb) closePlay(); });
 
-  var REEL = { title: 'Showreel 2026', poster: '/assets/showreel-2026-poster.webp', full: '/assets/showreel-2026.mp4' };
+  var REEL = { title: 'Showreel 2026', poster: '/assets/showreel-2026b-poster.webp', full: '/assets/showreel-2026b.mp4' };
   Array.prototype.forEach.call(document.querySelectorAll('[data-reel]'), function (btn) {
     btn.addEventListener('click', function () { openPlay(REEL, btn); });
   });
