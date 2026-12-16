@@ -27,7 +27,7 @@ Vercel from `main` (no build step; the repo root is served as-is).
   `prefers-reduced-motion` (nothing moves)
 - `assets/` — character sprite sheet, portraits, film stills (`w*-poster.webp`, 640x800,
   cut from each film at full resolution), films (`w*.mp4`, web-encoded, faststart), social card
-- `assets/fonts/` — Archivo, Inter and Cairo as `woff2`, served from this site (`@font-face` at the top of `styles.css`)
+- `assets/fonts/` — Archivo, Inter, Cairo and Cormorant Garamond (the museum serif of the English headings, in gold leaf) as `woff2`, served from this site (`@font-face` at the top of `styles.css`)
 - `vercel.json` — security headers, CSP, caching
 - `tools/security-check.py` — guardrail for the rules below (stdlib only). Run `python3 tools/security-check.py`
   before every push; `.github/workflows/security-check.yml` runs it on GitHub for every push and pull request
