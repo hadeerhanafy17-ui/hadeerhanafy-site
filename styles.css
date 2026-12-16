@@ -665,3 +665,64 @@ html:not([dir="rtl"]) .aud-title { font-size: clamp(34px, 4vw, 56px); }
   html:not([dir="rtl"]) .strip-head .h2 { font-size: clamp(32px, 8.6vw, 40px); }
   html:not([dir="rtl"]) [data-js] .ba-head .h2 { font-size: clamp(32px, 8.6vw, 40px); }
 }
+
+/* ---------- quiet type scale (gallery): smaller headings, more air, the work leads ---------- */
+.ch { margin-bottom: 20px; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; }
+.h2, .feat-title, .ba-head .h2 { max-width: 24ch; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.14; }
+.contact-title { max-width: 20ch; font-size: clamp(28px, 3vw, 44px); }
+.hero-title { margin-bottom: 20px; }
+.hero-sub { margin-bottom: 28px; max-width: 42ch; font-size: 15.5px; line-height: 1.7; }
+.lead { max-width: 46ch; font-family: var(--body); font-stretch: normal; font-weight: 400; font-size: clamp(16.5px, 1.3vw, 18px); line-height: 1.6; letter-spacing: 0; color: var(--ink); }
+.pj-hero .lead { font-size: clamp(16.5px, 1.3vw, 18px); line-height: 1.6; }
+.body { font-size: 15.5px; line-height: 1.75; }
+.aud-lead { font-size: 16px; }
+.aud-problem { font-size: 16px; }
+.aud-list li, .vs-card li { font-size: 15px; }
+.fact dd { font-size: 15px; }
+.faq summary { font-size: 17px; }
+.faq details p { font-size: 15.5px; }
+.card-title { font-size: 18px; }
+.card-sum, .proc-step p { font-size: 14.5px; }
+.proc-n { font-size: 40px; }
+.proc-step h3, .xp-item h4 { font-size: 17.5px; }
+.vs-card h3 { font-size: 20px; }
+.pack-card h3 { font-size: 21px; }
+.tools-head h3, .xp-head { font-size: 18px; }
+.modal-title { font-size: 26px; }
+.stat strong { font-size: clamp(26px, 2.4vw, 34px); }
+.feat-stats strong { font-size: 30px; }
+.strip-count strong { font-size: clamp(26px, 2.2vw, 34px); }
+.strip-head { margin-bottom: 26px; }
+.strip-title { font-size: 15px; }
+.strip-cat { font-size: 12.5px; }
+html:not([dir="rtl"]) .hero-title { font-size: clamp(32px, 3.3vw, 50px); font-weight: 500; line-height: 1.08; }
+html:not([dir="rtl"]) .h2 { font-size: clamp(28px, 2.8vw, 42px); font-weight: 500; line-height: 1.1; }
+html:not([dir="rtl"]) .contact-title { font-size: clamp(30px, 3.2vw, 48px); }
+html:not([dir="rtl"]) .pj-title { font-size: clamp(34px, 3.4vw, 52px); font-weight: 500; }
+html:not([dir="rtl"]) .aud-title { font-size: clamp(24px, 2.2vw, 32px); font-weight: 500; }
+html:not([dir="rtl"]) .stat strong, html:not([dir="rtl"]) .feat-stats strong, html:not([dir="rtl"]) .strip-count strong, html:not([dir="rtl"]) .proc-n { font-family: var(--display); font-weight: 500; letter-spacing: 0; }
+html:not([dir="rtl"]) .faq summary, html:not([dir="rtl"]) .card-title, html:not([dir="rtl"]) .proc-step h3, html:not([dir="rtl"]) .vs-card h3, html:not([dir="rtl"]) .pack-card h3,
+html:not([dir="rtl"]) .tools-head h3, html:not([dir="rtl"]) .xp-head, html:not([dir="rtl"]) .xp-item h4, html:not([dir="rtl"]) .modal-title {
+  font-family: var(--display); font-weight: 600; letter-spacing: 0;
+}
+html:not([dir="rtl"]) .card-title { font-size: 21px; }
+html:not([dir="rtl"]) .faq summary { font-size: 20px; }
+html:not([dir="rtl"]) .proc-step h3, html:not([dir="rtl"]) .xp-item h4 { font-size: 20px; }
+html:not([dir="rtl"]) .vs-card h3 { font-size: 23px; }
+html:not([dir="rtl"]) .pack-card h3 { font-size: 24px; }
+html:not([dir="rtl"]) .tools-head h3, html:not([dir="rtl"]) .xp-head { font-size: 21px; }
+html:not([dir="rtl"]) .modal-title { font-size: 30px; }
+[dir="rtl"] .ch { font-size: 13px; letter-spacing: 0; text-transform: none; }
+[dir="rtl"] .hero-title { font-size: clamp(28px, 2.8vw, 42px); line-height: 1.4; }
+[dir="rtl"] .h2 { font-size: clamp(23px, 2.3vw, 34px); line-height: 1.45; }
+[dir="rtl"] .contact-title { font-size: clamp(26px, 2.7vw, 40px); }
+[dir="rtl"] .aud-title { font-size: clamp(21px, 2vw, 28px); }
+[dir="rtl"] .lead { font-size: clamp(16px, 1.25vw, 17.5px); line-height: 1.85; }
+@media (max-width: 900px) {
+  html:not([dir="rtl"]) .hero-title { font-size: clamp(30px, 8.4vw, 38px); }
+  html:not([dir="rtl"]) .h2, html:not([dir="rtl"]) .strip-head .h2, html:not([dir="rtl"]) [data-js] .ba-head .h2 { font-size: clamp(25px, 7vw, 30px); }
+  [dir="rtl"] .hero-title { font-size: clamp(26px, 7.2vw, 32px); }
+  [dir="rtl"] .h2, [dir="rtl"] .strip-head .h2, [dir="rtl"] [data-js] .ba-head .h2 { font-size: clamp(21px, 6vw, 26px); }
+  .hero-sub { font-size: 15px; }
+}
+.h2 + .lead, .h2 + .body, .aud-title + .lead { margin-top: 20px; }
