@@ -108,6 +108,9 @@ Passwords, recovery codes and authenticator seeds are **never** written in this 
 - **Code** GitHub `hadeerhanafy17-ui/hadeerhanafy-site` (public). Secret scanning and push protection are on, `main` is
   protected against deletion and force-push (ruleset `protect-main`), private vulnerability reporting is on, and
   two-factor sign-in is on for the account. `security-check` runs on every push.
+- **Working files** live in the **private** repo `hadeerhanafy17-ui/hadeerhanafy-studio` (reels and their sources, her photo
+  cut-out, the showreel music, the case-study page generators and Playwright checks). Its `README.md` holds her brand
+  identity and the rules for anything public. Private material (her photos, drafts, references) goes there, never here.
 - **Contact** Instagram `@hadeerhanafy17`, email on the page, WhatsApp through a `wa.me` link only (rule 17).
 - Claude Code sessions cannot open `hadeerhanafy.com`, change GitHub repo settings, or read the domain registration;
   they can read Vercel deployments. Verify the live site from a phone.
