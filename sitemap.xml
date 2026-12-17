@@ -50,4 +50,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://hadeerhanafy.com/projects/dr-amira"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://hadeerhanafy.com/ar/projects/dr-amira"/>
   </url>
+  <url>
+    <loc>https://hadeerhanafy.com/projects/alaa</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hadeerhanafy.com/projects/alaa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hadeerhanafy.com/ar/projects/alaa"/>
+  </url>
+  <url>
+    <loc>https://hadeerhanafy.com/ar/projects/alaa</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hadeerhanafy.com/projects/alaa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://hadeerhanafy.com/ar/projects/alaa"/>
+  </url>
 </urlset>
