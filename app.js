@@ -20,6 +20,9 @@
 
   // client / country: only what the site or the brief already states. Left out when unknown, never guessed.
   var PROJECTS = [
+    { title: 'Nine years, one team', cat: 'trend', tag: 'Trend', client: 'Restaurant', country: 'Egypt', wide: true,
+      summary: 'A viral trend from a Marvel film’s final battle, rebuilt for Apple Food’s ninth anniversary. The restaurant’s own team step into the heroes’ places, with the shields, the hammers and the sparks, and charge as one team, closing on the line “To me, my Apple Food!”',
+      poster: '/assets/w22-poster.webp', full: '/assets/w22.mp4', loop: '/assets/w22-loop.mp4' },
     { title: 'Little Fawn', cat: 'fashion', tag: 'New', client: 'Kids-wear label', country: 'Egypt', 'case': '/projects/yoyo',
       summary: 'A fawn-print winter coat in two shades, walked across a New York crossing. Part of a full campaign for YOYO Kids Wear, built from photos of the clothes on hangers.',
       poster: '/assets/yoyo/yoyo-f-fawn-poster.webp', full: '/assets/yoyo/yoyo-f-fawn.mp4' },
@@ -402,9 +405,9 @@
   }
 
   /* ---------- selected films: built from PROJECTS, played one at a time as the row passes ---------- */
-  var STRIP = ['/assets/w11.mp4', '/assets/yoyo/yoyo-f-fawn.mp4', '/assets/w16.mp4', '/assets/w17.mp4', '/assets/w10.mp4',
+  var STRIP = ['/assets/w11.mp4', '/assets/yoyo/yoyo-f-fawn.mp4', '/assets/w22.mp4', '/assets/w16.mp4', '/assets/w17.mp4', '/assets/w10.mp4',
     '/assets/yoyo/yoyo-f-5005-chocolate.mp4', '/assets/w1.mp4', '/assets/w20.mp4', '/assets/w14.mp4',
-    '/assets/yoyo/yoyo-film-trend.mp4', '/assets/w3.mp4', '/assets/w21.mp4'];
+    '/assets/yoyo/yoyo-film-trend.mp4', '/assets/w21.mp4'];
   var stripEl = $('hh-strip'), stripItems = [];
   if (stripEl) {
     STRIP.forEach(function (full, i) {
@@ -672,7 +675,7 @@
       for (var i = 0; i < stripItems.length; i++) {
         var it = stripItems[i], v = it.v;
         if (i === want) {
-          if (!v.getAttribute('src')) v.src = it.p.full;
+          if (!v.getAttribute('src')) v.src = it.p.loop || it.p.full;   // wide films play a portrait-cropped loop
           if (v.paused && !(it.t > now - 1500)) {
             it.t = now;
             var pr = v.play();
