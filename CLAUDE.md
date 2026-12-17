@@ -111,6 +111,13 @@ Passwords, recovery codes and authenticator seeds are **never** written in this 
 - **Working files** live in the **private** repo `hadeerhanafy17-ui/hadeerhanafy-studio` (reels and their sources, her photo
   cut-out, the showreel music, the case-study page generators and Playwright checks). Its `README.md` holds her brand
   identity and the rules for anything public. Private material (her photos, drafts, references) goes there, never here.
+  Read it before writing copy for the site: it also explains how to download her originals from Google Drive.
+- **Open work (2026-12-17):** Instagram carousels for the Alaa and Dr. Amira case-study pages. She is collecting them
+  into Drive (folder "Website"); add them as a swipeable "Carousels" section (small lazy webp, opening in the
+  lightbox) on both pages, English and Arabic. Latest site change: `w22` "Nine years, one team" (restaurant trend
+  film) is first in the work grid and film 03 in the strip.
+- **Working with the owner:** one new chat per change. At the end of a chat she asks to "update the memory": record what
+  changed and what is still open here (site) and in the studio README (everything else).
 - **Contact** Instagram `@hadeerhanafy17`, email on the page, WhatsApp through a `wa.me` link only (rule 17).
 - Claude Code sessions cannot open `hadeerhanafy.com`, change GitHub repo settings, or read the domain registration;
   they can read Vercel deployments. Verify the live site from a phone.
