@@ -15,7 +15,7 @@ Vercel from `main` (no build step; the repo root is served as-is).
   process panel, booking modal, video lightbox). Strings are English; on the Arabic page
   `i18n-ar.js` (loaded first) sets `window.HH_AR` with the Arabic UI strings and film texts
 - `i18n-ar.js` — Arabic strings for everything `app.js` renders (cards, filters, form messages, summary)
-- `projects/<name>/index.html` + `ar/projects/<name>/index.html` — case-study pages (first one: `yoyo`, YOYO Kids Wear).
+- `projects/<name>/index.html` + `ar/projects/<name>/index.html` — case-study pages (`yoyo`, YOYO Kids Wear; `dr-amira`, Dr. Amira Kamal's dermatology clinic and its 3D host Layan).
   They share `styles.css` (the "case-study pages" block) and use `project.js` (reveals, before/after comparison,
   film and image lightbox) plus `fx.js`; they do not load `app.js`. Assets live in `assets/<name>/`.
   The home page links to a case study from the `#featured` block and from film cards that carry `'case'` in `PROJECTS`.
